@@ -19,4 +19,7 @@ USER appuser
 
 EXPOSE 8000
 
-CMD ["gunicorn", "--bind", "0.0.0.0:8000", "--workers", "2", "--access-logfile", "-", "--error-logfile", "-", "app:app"]
+ARG APP_MODULE=app:app
+ENV APP_MODULE=${APP_MODULE}
+
+CMD ["sh", "-c", "gunicorn --bind 0.0.0.0:8000 --workers 2 --access-logfile - --error-logfile - ${APP_MODULE}"]
