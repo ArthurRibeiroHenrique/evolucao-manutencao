@@ -1,7 +1,10 @@
 .git
+.github
 .gitignore
 __pycache__
 *.pyc
+.pytest_cache
+.ruff_cache
 .venv
 venv
 env
@@ -9,8 +12,11 @@ env
 .idea
 .vscode
 Dockerfile
+.dockerignore
 docker-compose.yml
 nginx/
-README.md
-CHANGELOG.md
+tests/
 docs/
+*.md
+pyproject.toml
+requirements-dev.txt
