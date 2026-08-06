@@ -1,27 +1,25 @@
 from flask import Flask, jsonify, request
 
 app = Flask(__name__)
+# Adicione esta linha aqui também
+app.url_map.strict_slashes = False
 
-
+# ... resto do código ...
 @app.route("/", methods=["GET"])
 def health():
-    return jsonify(
-        {
-            "status": "ok",
-            "service": "flask-api",
-            "version": "v2",
-        }
-    )
+    return jsonify({
+        "status": "ok",
+        "service": "flask-api",
+        "version": "v2",
+    })
 
 
 @app.route("/api/v2", methods=["GET"])
 def api_v2_info():
-    return jsonify(
-        {
-            "version": "v2",
-            "message": "API Flask versão 2",
-        }
-    )
+    return jsonify({
+        "version": "v2",
+        "message": "API Flask versão 2",
+    })
 
 
 @app.route("/api/v2/items", methods=["GET"])
@@ -39,13 +37,11 @@ def list_items():
         },
     ]
 
-    return jsonify(
-        {
-            "version": "v2",
-            "message": "API versão 2 - Itens com descrição",
-            "items": items,
-        }
-    )
+    return jsonify({
+        "version": "v2",
+        "message": "API versão 2 - Itens com descrição",
+        "items": items,
+    })
 
 
 @app.route("/api/v2/items", methods=["POST"])
@@ -55,17 +51,15 @@ def create_item():
     if "name" not in data:
         return jsonify({"error": "O campo 'name' é obrigatório"}), 400
 
-    return jsonify(
-        {
-            "version": "v2",
-            "message": "Item criado com sucesso na v2",
-            "item": {
-                "id": 3,
-                "name": data["name"],
-                "description": data.get("description", ""),
-            },
-        }
-    ), 201
+    return jsonify({
+        "version": "v2",
+        "message": "Item criado com sucesso na v2",
+        "item": {
+            "id": 3,
+            "name": data["name"],
+            "description": data.get("description", ""),
+        },
+    }), 201
 
 
 if __name__ == "__main__":
